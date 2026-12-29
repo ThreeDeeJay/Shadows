@@ -1,0 +1,14 @@
+image: Visual Studio 2015
+
+configuration: Release
+platform: x64
+
+build:
+  project: Shadows\Shadows_2015.sln
+  verbosity: minimal
+
+after_build:
+  - ps: Compress-Archive -Path Shadows\Release\x64\Shadows.exe,Shadows\AntTweakBar64.dll,Shadows\d3dcompiler_46.dll -DestinationPath Shadows.zip -Force
+
+artifacts:
+  - path: Shadows.zip
